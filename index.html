@@ -86,6 +86,8 @@ nav{display:flex;align-items:center;gap:16px 28px;flex-wrap:wrap}
 .plat label span{display:inline-flex;align-items:center;min-height:36px;padding:0 16px;border-radius:999px;border:1px solid #64748B;font-weight:700;color:var(--ink);transition:background .15s,color .15s,border-color .15s}
 .plat input:checked+span{background:var(--deep);border-color:var(--deep);color:#fff}
 .plat input:focus-visible+span{outline:3px solid var(--indigo);outline-offset:2px}
+.plat.bad label span{border-color:#DC2626}
+.cta .plat.bad label span{border-color:#FFD6B0}
 .plat.inv{color:rgba(255,255,255,.75)}
 .plat.inv label span{border-color:rgba(255,255,255,.45);color:#fff}
 .plat.inv input:checked+span{background:#fff;border-color:#fff;color:var(--deep)}
@@ -636,19 +638,22 @@ footer .copy{margin-left:auto}
 
   // Sign-up: both forms validate, then post to the Google Sheet (Apps Script web app).
   const signup = (f, inp, note) => {
-    const base = note.textContent;
+    const base = note.textContent, plat = f.parentElement.querySelector('.plat');
+    const reset = () => { note.textContent = base; note.className = 'hs-note'; plat.classList.remove('bad'); };
     f.addEventListener('submit', ev => {
       ev.preventDefault();
       const email = inp.value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { note.textContent = 'Upiši ispravnu email adresu.'; note.className = 'hs-note bad'; inp.focus(); return; }
+      if (!plat.querySelector('input:checked')) { note.textContent = 'Izaberi koji telefon koristiš: iOS ili Android.'; note.className = 'hs-note bad'; plat.classList.add('bad'); plat.querySelector('input').focus(); return; }
       const btn = f.querySelector('button'); btn.disabled = true;
       // Apps Script answers cross-origin without CORS headers, so the reply is opaque: a resolved fetch means it arrived.
       fetch('https://script.google.com/macros/s/AKfycbxZKwmneuQDX8cyZgY-ypDgM4jWaPeZEhR-U_-3rGflRUuAIei0IYYihtTiwneFBcnguQ/exec', {method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(f))})
         .then(() => {
-          f.hidden = true; note.textContent = 'Hvala na prijavi! Javićemo ti se na ' + email + ' čim aplikacija bude spremna.'; note.className = 'hs-note ok'; })
+          f.hidden = plat.hidden = true; note.textContent = 'Hvala na prijavi! Javićemo ti se na ' + email + ' čim aplikacija bude spremna.'; note.className = 'hs-note ok'; })
         .catch(() => { btn.disabled = false; note.textContent = 'Prijava nije uspela. Pokušaj ponovo za koji minut.'; note.className = 'hs-note bad'; });
     });
-    inp.addEventListener('input', () => { note.textContent = base; note.className = 'hs-note'; });
+    inp.addEventListener('input', reset);
+    plat.addEventListener('change', reset);
   };
   signup($('hsForm'), $('hsEmail'), $('hsNote'));
   signup($('suForm'), $('suEmail'), $('suNote'));
