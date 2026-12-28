@@ -649,7 +649,7 @@ footer .copy{margin-left:auto}
       // Apps Script answers cross-origin without CORS headers, so the reply is opaque: a resolved fetch means it arrived.
       fetch('https://script.google.com/macros/s/AKfycbxZKwmneuQDX8cyZgY-ypDgM4jWaPeZEhR-U_-3rGflRUuAIei0IYYihtTiwneFBcnguQ/exec', {method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(f))})
         .then(() => {
-          f.hidden = plat.hidden = true; note.textContent = 'Prijava uspešna! Čim Talir stigne na App Store i Google Play, šaljemo ti link na email sa aktivirana 3 besplatna meseca.'; note.className = 'hs-note ok'; })
+          f.hidden = plat.hidden = true; note.textContent = 'Prijava uspešna! Čim Talir stigne na App Store i Google Play, šaljemo ti link na email sa aktivirana 3 besplatna meseca. Ako ne vidiš naš email, proveri i Spam ili Promotions.'; note.className = 'hs-note ok'; })
         .catch(() => { btn.disabled = false; note.textContent = 'Prijava nije uspela. Pokušaj ponovo za koji minut.'; note.className = 'hs-note bad'; });
     });
     inp.addEventListener('input', reset);
