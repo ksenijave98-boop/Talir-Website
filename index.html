@@ -123,42 +123,43 @@ nav{display:flex;align-items:center;gap:16px 28px;flex-wrap:wrap}
 .fcap{display:none}
 .scene{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;pointer-events:none}
 .scene[hidden]{display:none}
-.piece{position:relative;width:min(300px,94%);background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 14px 34px rgba(30,27,75,.12),0 1px 0 rgba(30,27,75,.04);margin-top:10px;opacity:0}
+.piece{position:relative;width:min(300px,94%);background:#fff;border-radius:22px;padding:16px 18px;box-shadow:0 10px 30px rgba(20,20,60,.10);margin-top:10px;opacity:0}
 .piece:first-child{margin-top:0}
 .scene.on .piece{animation:pieceIn .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*170ms)}
 .scene.off .piece{animation:pieceOut .22s ease-in both}
 @keyframes pieceIn{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes pieceOut{from{opacity:1}to{opacity:0;transform:translateY(-8px)}}
-.ph{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:#1E2235}
+.ph{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:#1C1C1E}
 .ph .e{font-size:17px;line-height:1}
 .ph .amt{margin-left:auto;font-weight:800}
-.pill{white-space:nowrap;margin-left:auto;background:#FBBF24;color:#1E2235;border-radius:999px;padding:2px 9px;font-size:13px;font-weight:800}
+.pill{white-space:nowrap;margin-left:auto;background:#FBBF24;color:#1C1C1E;border-radius:999px;padding:2px 9px;font-size:13px;font-weight:800}
 .pill.red{background:#FBD5D5;color:#B91C1C}
 .pill.green{background:#DCFCE7;color:#0E7A35}
-.track{height:7px;border-radius:4px;background:#E3E6EF;margin:10px 0 7px;overflow:hidden}
+.track{height:7px;border-radius:4px;background:#E5E5EA;margin:10px 0 7px;overflow:hidden}
 .track i{display:block;height:100%;width:0;border-radius:4px;background:#16A34A;transition:width .9s cubic-bezier(.2,.8,.2,1)}
 .track i.y{background:#FBBF24}.track i.r{background:#DC2626}.track i.v{background:#5B5BD6}
 .scene.on .track i{width:var(--w);transition-delay:calc(var(--i)*170ms + .25s)}
-.pm{display:flex;justify-content:space-between;font-size:13px;color:#5C6072}
-.pm b{color:#1E2235}
-.big{font-family:var(--display);font-weight:800;font-size:34px;line-height:1;color:#4338CA;letter-spacing:-.02em}
-.big small{font-family:"Satoshi",sans-serif;font-size:14px;font-weight:600;color:#5C6072;letter-spacing:0}
+.pm{display:flex;justify-content:space-between;font-size:13px;color:#6E6E73}
+.pm b{color:#1C1C1E}
+.big{font-family:"Satoshi",sans-serif;font-weight:900;font-size:34px;line-height:1;color:#5B5BD6;letter-spacing:-.02em}
+.big small{font-size:14px;font-weight:600;color:#6E6E73;letter-spacing:0}
+.piece.free{background:#EEEEFC;box-shadow:inset 0 0 0 1px #5B5BD6,0 10px 30px rgba(20,20,60,.10)}
 .av{display:flex;justify-content:center;gap:14px}
-.av div{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;font-size:14px;color:#4338CA}
+.av div{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;font-size:14px;color:#5B5BD6}
 .av span{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:24px;color:#fff;box-shadow:0 0 0 4px #fff,0 0 0 5px #E3E6EF;overflow:hidden}
 .av span img{width:100%;height:100%;object-fit:cover;display:block}
-.row{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:14px;color:#1E2235}
+.row{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:14px;color:#1C1C1E}
 .row + .row{border-top:1px solid #EEF0F5}
 .row .who{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px;flex:none;object-fit:cover}
-.row .sub{color:#5C6072;font-size:12px}
+.row .sub{color:#6E6E73;font-size:12px}
 .row .v{margin-left:auto;font-weight:800;white-space:nowrap}
 .goal{padding:0;overflow:hidden}
 .goal svg{display:block;width:100%;height:84px}
 .goal .gimg{display:block;width:100%;height:72px;object-fit:cover}
 .goal .gb{padding:10px 16px 12px}
-.toast{display:flex;gap:10px;align-items:center;font-size:14px;color:#1E2235}
-.toast .dot{width:34px;height:34px;border-radius:10px;background:#ECECFC;display:grid;place-items:center;font-size:18px;flex:none}
-.toast .t2{color:#5C6072;font-size:12px}
+.toast{display:flex;gap:10px;align-items:center;font-size:14px;color:#1C1C1E}
+.toast .dot{width:34px;height:34px;border-radius:12px;background:#EEEEFC;display:grid;place-items:center;font-size:18px;flex:none}
+.toast .t2{color:#6E6E73;font-size:12px}
 @media(prefers-reduced-motion:reduce){.scene.on .piece{animation:none;opacity:1}.track i{transition:none}}
 
 /* Price */
@@ -560,7 +561,7 @@ footer .copy{margin-left:auto}
       P(0, 'l', `<div class="pm"><span>🧾 Skeniran račun</span><span>danas</span></div><div class="ph" style="margin-top:6px">Market<span class="amt">4.000 din</span></div><div class="row"><span class="sub">Hleb, mleko, jaja, voće…</span><span class="v">3.200</span></div><div class="row"><span class="sub">Šampon, pasta za zube</span><span class="v">800</span></div>`),
       P(1, 'r', `<div class="ph"><span class="e">🛒</span>Hrana<span class="pill green">+3.200 din</span></div>${bar(64)}<div class="pm"><span>Potrošeno 32.000</span><b>50.000 din</b></div>`),
       P(2, 'l', `<div class="ph"><span class="e">🧴</span>Higijena<span class="pill green">+800 din</span></div>${bar(40)}<div class="pm"><span>Potrošeno 2.400</span><b>6.000 din</b></div>`),
-      P(3, 'r', `<div class="pm"><span>Slobodno za trošenje</span><span>još 27 dana</span></div><div class="big" style="margin-top:6px">4.237 din <small>dnevno</small></div>${bar(72)}`)],
+      P(3, 'r', `<div class="pm"><span>Slobodno za trošenje</span><span>još 27 dana</span></div><div class="big" style="margin-top:6px">4.237 din <small>dnevno</small></div>${bar(72, 'v')}`, 'free')],
     zajedno: [
       P(0, '', `<div class="av"><div><span><img src="img/ana.jpg" alt=""></span>Ana</div><div><span><img src="img/marko.jpg" alt=""></span>Marko</div></div>`, 'avp'),
       P(1, 'l', `<div class="pm"><span>Platili ovog meseca</span><b>136.700 din</b></div><div class="row"><img class="who" src="img/ana.jpg" alt="">Ana<span class="v">55.200 din</span></div><div class="row"><img class="who" src="img/marko.jpg" alt="">Marko<span class="v">81.500 din</span></div>`),
