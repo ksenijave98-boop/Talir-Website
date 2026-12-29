@@ -405,6 +405,9 @@ footer .copy{margin-left:auto}
 }
 /* Hero phone 1.2x, desktop only (two-column hero) */
 @media(min-width:1041px){.phone{width:348px;border-radius:52px;padding:11px}.phone img{border-radius:41px}.fade{left:-120px;right:-120px}}
+/* Show more of the hero screen before it fades */
+.fade{background:linear-gradient(180deg,color-mix(in srgb,var(--hero) 0%,transparent) 74%,var(--hero) 92%)}
+@media(max-width:760px){.hero-pic{min-height:440px}.fade{background:linear-gradient(180deg,color-mix(in srgb,var(--hero) 0%,transparent) 66%,var(--hero) 94%)}}
 </style>
 </head>
 <body>
