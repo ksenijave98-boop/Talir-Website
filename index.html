@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Talir · Aplikacija za kućni budžet</title>
-<meta name="description" content="Talir ti ne pokazuje samo gde su pare otišle, nego koliko smeš danas da potrošiš, a da ti ostane za letovanje. Rani pristup: prva 3 meseca besplatno.">
+<meta name="description" content="Talir ti ne pokazuje samo gde su pare otišle, nego koliko smeš danas da potrošiš, a da ti ostane za letovanje. Rani pristup: Talir Plus 3 meseca gratis, osnovna verzija zauvek besplatna.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Talir · Aplikacija za kućni budžet">
-<meta property="og:description" content="Koliko smeš danas da potrošiš, a da ti ostane za letovanje. Rani pristup: prva 3 meseca besplatno.">
+<meta property="og:description" content="Koliko smeš danas da potrošiš, a da ti ostane za letovanje. Rani pristup: Talir Plus 3 meseca gratis, osnovna verzija zauvek besplatna.">
 <meta property="og:url" content="https://talir.app/">
 <meta property="og:image" content="https://talir.app/video/demo-poster.jpg">
 <link rel="canonical" href="https://talir.app/">
@@ -179,6 +179,15 @@ nav{display:flex;align-items:center;gap:16px 28px;flex-wrap:wrap}
 .amt{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .amt b{font-family:var(--display);font-weight:900;font-size:68px;line-height:1;letter-spacing:-.03em}
 .amt span{color:var(--muted);font-weight:600;font-size:18px}
+.free-line{display:flex;align-items:center;gap:8px;margin:-18px 0 0;font-size:16px;font-weight:700;color:var(--ink)}
+@media(max-width:760px){.free-line{margin-top:-8px;font-size:15px;font-weight:600}}
+.free-line svg{color:#16A34A;flex:none}
+.more{margin:-8px 0 0 42px;font-size:15px;font-weight:700;color:var(--indigo)}
+.plus{border-top:1px solid var(--line);padding-top:20px}
+.plus-h{display:flex;align-items:center;gap:10px;font-size:18px;margin:0}
+.plus-h span{background:#DCFCE7;color:#0E7A35;font-weight:700;font-size:13px;border-radius:999px;padding:3px 10px}
+.plus .ticks{margin-top:16px}
+.plus-d{margin:8px 0 0;font-size:15px;line-height:1.5;color:var(--muted)}
 .ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .ticks li{display:flex;gap:12px;align-items:flex-start}
 .ticks svg{flex:none;margin-top:4px;color:var(--green)}
@@ -408,10 +417,21 @@ footer .copy{margin-left:auto}
 /* Show more of the hero screen before it fades */
 .fade{background:linear-gradient(180deg,color-mix(in srgb,var(--hero) 0%,transparent) 74%,var(--hero) 92%)}
 @media(max-width:760px){.hero-pic{min-height:440px}.fade{background:linear-gradient(180deg,color-mix(in srgb,var(--hero) 0%,transparent) 66%,var(--hero) 94%)}}
+.plan-card .ticks{gap:10px}
+.plan-card .ticks li{font-size:16px;align-items:center}
+.plan-card .ticks .tk{width:24px;height:24px}
+.plan-card{padding:36px;gap:18px}
+.plan-card .platform{margin:-4px 0 0}
+.more{margin:-6px 0 0 36px!important}
+.mini{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;font-size:14px;line-height:1.35;color:var(--ink)}
+.mini li{display:flex;gap:6px;align-items:flex-start}
+.mini svg{flex:none;margin-top:2px;color:#16A34A}
+.plus{padding-top:16px}
+@media(max-width:480px){.plan-card{padding:24px}.mini{grid-template-columns:1fr}.plan-card .was{flex-wrap:nowrap;font-size:14px;gap:6px}.plan-card .was s{font-size:15px;white-space:nowrap}.plan-card .badge{font-size:14px;padding:3px 10px}.plan-card .per{font-size:20px}.plan-card .platform{font-size:14px}}
 </style>
 </head>
 <body>
-<div class="strip"><a href="#prijava">Rani pristup: prva 3 meseca besplatno →</a></div>
+<div class="strip"><a href="#prijava">Rani pristup: Talir Plus 3 meseca gratis →</a></div>
 <header class="topbar">
   <nav class="wrap" aria-label="Glavni meni">
     <a class="logo" href="#top" aria-label="Talir, na vrh"><img src="img/talir-logo.svg" alt="Talir" width="84" height="35"></a>
@@ -435,16 +455,17 @@ footer .copy{margin-left:auto}
         </form>
         <p class="hs-note" id="hsNote">Ne brini, nećemo te spamovati!</p>
       </div>
-      <p class="price-pill"><b>0 rsd</b> prva 3 meseca <s>2.499 rsd/god</s></p>
+      <p class="price-pill"><b>0 rsd</b> Talir Plus 3 meseca <s>2.499 rsd/god</s></p>
       <div class="offer">
         <div class="offer-row">
           <span class="zero num">0</span>
           <div class="offer-side">
             <div class="was"><span class="old"><span class="slash">2.499</span> rsd/godišnje</span><span class="badge">100% off</span></div>
-            <span class="per"><b>rsd</b> / prva 3 meseca</span>
+            <span class="per"><b>rsd</b> / Talir Plus prva 3 meseca</span>
           </div>
         </div>
       </div>
+      <p class="free-line"><svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a11.32,11.32,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Osnovna verzija ostaje zauvek besplatna</p>
       <p class="platform hero-platform"><svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M176,16H80A24,24,0,0,0,56,40V216a24,24,0,0,0,24,24h96a24,24,0,0,0,24-24V40A24,24,0,0,0,176,16Zm8,200a8,8,0,0,1-8,8H80a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8h96a8,8,0,0,1,8,8ZM140,60a12,12,0,1,1-12-12A12,12,0,0,1,140,60Z"/></svg>Uskoro dostupna na mobilnim uređajima</p>
     </div>
     <div class="hero-pic" aria-hidden="true">
@@ -500,7 +521,7 @@ footer .copy{margin-left:auto}
     <div class="wrap cta-grid">
       <div class="cta-copy">
         <h2>Neka ovo bude prvi mesec bez minusa.</h2>
-        <p class="cta-sub">Prijavi se za rani pristup i prva 3 meseca koristiš Talir besplatno.</p>
+        <p class="cta-sub">Prijavi se za rani pristup i Talir Plus koristiš prva 3 meseca gratis. Osnovna verzija ostaje zauvek besplatna.</p>
         <div class="hsu">
           <div class="plat inv" role="radiogroup" aria-label="Koji telefon koristiš?"><span class="plat-l">Moj telefon:</span><label><input type="radio" name="platforma" value="iOS" form="suForm"><span>iOS</span></label><label><input type="radio" name="platforma" value="Android" form="suForm"><span>Android</span></label></div>
         <form class="hs inv" id="suForm" name="rani-pristup" novalidate><input type="hidden" name="izvor" value="cta"><p hidden><label>Ne popunjavaj: <input name="bot-field"></label></p>
@@ -512,7 +533,7 @@ footer .copy{margin-left:auto}
         </div>
       </div>
       <div class="plan-card" id="cena">
-        <span class="chip">Rani pristup</span>
+        <span class="chip">Talir Plus · rani pristup</span>
         <div class="offer-row">
           <span class="zero num">0</span>
           <div class="offer-side">
@@ -522,12 +543,23 @@ footer .copy{margin-left:auto}
         </div>
         <p class="platform"><svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M176,16H80A24,24,0,0,0,56,40V216a24,24,0,0,0,24,24h96a24,24,0,0,0,24-24V40A24,24,0,0,0,176,16Zm8,200a8,8,0,0,1-8,8H80a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8h96a8,8,0,0,1,8,8ZM140,60a12,12,0,1,1-12-12A12,12,0,0,1,140,60Z"/></svg>Uskoro dostupna na mobilnim uređajima</p>
         <ul class="ticks">
-          <li><span class="tk"><svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span>Neograničeno kategorija, ciljeva i rata</li>
-          <li><span class="tk"><svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span>Više članova domaćinstva</li>
           <li><span class="tk"><svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span>Skeniranje računa sa podelom po kategorijama</li>
-          <li><span class="tk"><svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span>Export u Excel uvek dostupan</li>
-          <li><span class="tk"><svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span>Import iz Excel-a ili CSV</li>
+          <li><span class="tk"><svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span>Analitika potrošnje</li>
+          <li><span class="tk"><svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span>Evri i dolari po kursu NBS</li>
+          <li><span class="tk"><svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span>Unos troška glasom preko Sirija</li>
         </ul>
+        <p class="more">+ još novih opcija</p>
+        <div class="plus">
+          <p class="plus-h"><b>Osnovna verzija</b><span>zauvek besplatna</span></p>
+          <ul class="mini">
+            <li><svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a11.32,11.32,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Plan sa limitima po kategorijama</li>
+            <li><svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a11.32,11.32,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Koliko smeš dnevno do kraja meseca</li>
+            <li><svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a11.32,11.32,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Računi i rate sa podsetnikom</li>
+            <li><svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a11.32,11.32,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Zajednički budžet sa partnerom</li>
+            <li><svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a11.32,11.32,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Ciljevi štednje i pregled imovine</li>
+            <li><svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a11.32,11.32,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Export i import iz Excel-a</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -544,7 +576,7 @@ footer .copy{margin-left:auto}
         <details><summary><svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>Može li budžet da vodi samo jedna osoba?</summary><p>Može. Talir radi i za jednu osobu, a partnera možeš da dodaš kad god poželiš.</p></details>
         <details><summary><svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>Šta ako primam platu ili štedim u evrima?</summary><p>Svaki iznos može biti u dinarima, evrima ili dolarima. Kurs podešavaš po svom, a aplikacija sve prikazuje i u dinarima.</p></details>
         <details><summary><svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>Mogu li da skeniram fiskalni račun?</summary><p>Možeš. Slikaj račun iz prodavnice i aplikacija će rasporediti stavke po kategorijama, na primer hranu i higijenu sa istog računa. Pre čuvanja vidiš podelu i možeš da je promeniš.</p></details>
-        <details><summary><svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>Šta kada isteknu 3 probna meseca?</summary><p>Posle tri meseca Talir košta 2.499 rsd godišnje. Ako ne želiš da nastaviš, otkaži pre isteka probnog perioda i ništa ti se ne naplaćuje. Podatke i tada možeš da izvezeš u Excel.</p></details>
+        <details><summary><svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>Šta je Talir Plus i koliko košta?</summary><p>Osnovni Talir je zauvek besplatan, za tebe i partnera. Talir Plus donosi dodatne funkcije: skeniranje računa, analitiku i evre i dolare po kursu NBS. Plus košta 2.499 rsd godišnje, a prvi korisnici dobijaju prva 3 meseca besplatno.</p></details>
         <details><summary><svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>Šta ako odustanem ili aplikacija prestane da radi?</summary><p>Ništa ne ostaje zaključano kod nas. Sve podatke izvezeš u Excel, a nalog možeš da obrišeš zajedno sa svim podacima.</p></details>
       </div>
     </div>
@@ -553,7 +585,7 @@ footer .copy{margin-left:auto}
   <div class="foot-bar">
   <div class="wrap">
     <span class="logo"><img src="img/talir-logo.svg" alt="Talir" width="77" height="32"></span>
-    <a href="#pravila">Kako radi</a><a href="#mogucnosti">Mogućnosti</a><a href="#cena">Cena</a><a href="#pitanja">Pitanja</a><a href="privacy.html">Privatnost</a><a href="mailto:info@talir.app">info@talir.app</a>
+    <a href="#pravila">Kako radi</a><a href="#mogucnosti">Mogućnosti</a><a href="#cena">Besplatno i Plus</a><a href="#pitanja">Pitanja</a><a href="privacy.html">Privatnost</a><a href="mailto:info@talir.app">info@talir.app</a>
     <span class="copy">© 2026 Talir. All rights reserved.</span>
   </div>
   </div>
@@ -655,7 +687,7 @@ footer .copy{margin-left:auto}
       // Apps Script answers cross-origin without CORS headers, so the reply is opaque: a resolved fetch means it arrived.
       fetch('https://script.google.com/macros/s/AKfycbxZKwmneuQDX8cyZgY-ypDgM4jWaPeZEhR-U_-3rGflRUuAIei0IYYihtTiwneFBcnguQ/exec', {method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(f))})
         .then(() => {
-          f.hidden = plat.hidden = true; note.textContent = 'Prijava uspešna! Čim aplikacija bude dostupna, šaljemo ti link na email sa aktivirana 3 besplatna meseca.'; note.className = 'hs-note ok'; })
+          f.hidden = plat.hidden = true; note.textContent = 'Prijava uspešna! Čim aplikacija bude dostupna, šaljemo ti link na email i Talir Plus na 3 meseca gratis.'; note.className = 'hs-note ok'; })
         .catch(() => { btn.disabled = false; note.textContent = 'Prijava nije uspela. Pokušaj ponovo za koji minut.'; note.className = 'hs-note bad'; });
     });
     inp.addEventListener('input', reset);
