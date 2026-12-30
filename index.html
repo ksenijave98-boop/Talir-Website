@@ -428,6 +428,10 @@ footer .copy{margin-left:auto}
 .mini svg{flex:none;margin-top:2px;color:#16A34A}
 .plus{padding-top:16px}
 @media(max-width:480px){.plan-card{padding:24px}.mini{grid-template-columns:1fr}.plan-card .was{flex-wrap:nowrap;font-size:14px;gap:6px}.plan-card .was s{font-size:15px;white-space:nowrap}.plan-card .badge{font-size:14px;padding:3px 10px}.plan-card .per{font-size:20px}.plan-card .platform{font-size:14px}}
+/* Phone frame follows the screenshot's own proportions so nothing is cropped */
+.phone{aspect-ratio:auto;height:auto}
+.phone img{height:auto}
+@media(max-width:760px){.phone{width:min(330px,80vw);border-radius:46px;padding:10px}.phone img{border-radius:37px}.hero-pic{min-height:500px}}
 </style>
 </head>
 <body>
